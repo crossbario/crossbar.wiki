@@ -2,7 +2,7 @@
 
 You can run Crossbar under CPython or PyPy. PyPy is recommended, at least for production use, since it brings significant speed gains.
 
-### Running under CPython
+### Updates
 
 Update your system (optional, but recommended anyway):
 
@@ -10,6 +10,10 @@ Update your system (optional, but recommended anyway):
 sudo apt-get update
 sudo apt-get dist-upgrade
 ```
+
+> Note: `dist-upgrade` will NOT upgrade the distribution to a new major version (e.g. from 12.04 to 12.10). That would be done using `sudo do-release-upgrade`.
+
+### Running under CPython
 
 On **Debian** based systems (such as Ubuntu), please install the following:
 
@@ -38,15 +42,6 @@ To install **Crossbar**.io together with [PyPy](http://pypy.org/) on Linux, foll
 > * **Crossbar**.io runs on [CPython](https://www.python.org/) as well. It'll just run much faster on PyPy.
 > * Your Linux distribution might have a PyPy package also. However, those are often well behind the official vanilla PyPy release.
 > * This recipe was tested on [Ubuntu Desktop](http://www.ubuntu.com/download/desktop) (13.10, 64 bit) and on [Amazon EC2 with Ubuntu Server](http://cloud-images.ubuntu.com/locator/ec2/) (13.10, 64 bit).
-
-Update your system (optional, but recommended anyway):
-
-```
-sudo apt-get update
-sudo apt-get dist-upgrade
-```
-
-> Note: `dist-upgrade` will NOT upgrade the distribution to a new major version (e.g. from 12.04 to 12.10). That would be done using `sudo do-release-upgrade`.
 
 Install build dependencies (if you don't have those):
 
