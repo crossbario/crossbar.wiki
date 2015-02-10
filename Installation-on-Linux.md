@@ -18,7 +18,7 @@ sudo apt-get dist-upgrade
 On **Debian** based systems (such as Ubuntu), please install the following:
 
 ```console
-sudo apt-get install build-essential libssl-dev libffi-dev python-dev
+sudo apt-get install build-essential libssl-dev libffi-dev python-dev python-pip
 ```
 
 On **RedHat** based systems, please install the following:
@@ -33,6 +33,22 @@ pip install pycrypto
 pip install wsaccel
 pip install ujson
 pip upgrade distribute
+pip install virtualenv
+```
+
+Then create a new virtualenv:
+
+```
+virtualenv python-venv
+```
+
+> *Why virtualenv?* Virtualenv, as the name suggests, creates a "virtual environment" for your Python packages. This means that you can have newer versions of packages that might already be on your system, without worrying about breaking any applications that might require previous versions.
+
+Finally, start working in the virtual environment:
+
+```
+cd python-venv/
+. bin/activate
 ```
 
 ### Running under PyPy
@@ -41,35 +57,38 @@ To install **Crossbar**.io together with [PyPy](http://pypy.org/) on Linux, foll
 
 > * **Crossbar**.io runs on [CPython](https://www.python.org/) as well. It'll just run much faster on PyPy.
 > * Your Linux distribution might have a PyPy package also. However, those are often well behind the official vanilla PyPy release.
-> * This recipe was tested on [Ubuntu Desktop](http://www.ubuntu.com/download/desktop) (13.10, 64 bit) and on [Amazon EC2 with Ubuntu Server](http://cloud-images.ubuntu.com/locator/ec2/) (13.10, 64 bit).
+> * This recipe was tested on [Ubuntu Server](http://www.ubuntu.com/download/server) (14.10, 64 bit).
 
-Install build dependencies (if you don't have those):
-
-```
-sudo apt-get install build-essential libssl-dev
-```
-
-Then install [PyPy](http://pypy.org/) and [pip](http://pip.readthedocs.org/en/latest/installing.html):
+Add the PyPy PPA:
 
 ```
-cd $HOME
-wget https://bitbucket.org/pypy/pypy/downloads/pypy-2.4.0-linux64.tar.bz2
-tar xvjf pypy-2.4.0-linux64.tar.bz2
-export PATH=$HOME/pypy-2.4.0-linux64/bin:${PATH}
-wget https://raw.github.com/pypa/pip/master/contrib/get-pip.py
-pypy get-pip.py
+sudo apt-add-repository ppa:pypy/ubuntu/ppa
+sudo apt-get update
 ```
 
-To add PyPy permanently to your path:
+Install [PyPy](http://pypy.org/), pip, and build requirements:
 
 ```
-echo 'export PATH=${HOME}/pypy-2.4.0-linux64/bin:${PATH}' >> ~/.profile
+sudo apt-get install build-essential libssl-dev python-pip pypy pypy-dev
 ```
-Finally, add a symbolic link to use PyPy instead the system Python:
+
+Then install virtualenv through pip:
 
 ```
-cd pypy-2.4.0-linux64/bin
-ln -s pypy python
+sudo pip install virtualenv
+```
+
+Create a PyPy virtualenv in the directory `pypy-venv`:
+
+```
+virtualenv --python=pypy pypy-venv
+```
+
+Finally, start working in the virtual environment:
+
+```
+cd pypy-venv/
+. bin/activate
 ```
 
 ## Crossbar.io
@@ -89,16 +108,22 @@ pip install crossbar[tls,msgpack,manhole,system]
 To check the installation:
 
 ```console
-ubuntu@ip-10-229-126-122:~$ crossbar version
+(pypy-venv)hawkowl@ubuntu-14-10:~/pypy-venv$ crossbar version
 
-Crossbar.io software versions:
+Crossbar.io package versions and platform information:
 
-Crossbar.io     : 0.9.9
-Autobahn        : 0.9.2
-Twisted         : 14.0.2-EPollReactor
-Python          : 2.7.8
-UTF8 Validator  : autobahn
-XOR Masker      : autobahn
+Crossbar.io                  : 0.10.1
+
+  Autobahn|Python            : 0.9.5
+    WebSocket UTF8 Validator : autobahn
+    WebSocket XOR Masker     : autobahn
+    WAMP JSON Codec          : stdlib
+    WAMP MsgPack Codec       : msgpack-python-0.4.5
+  Twisted                    : 15.0.0-EPollReactor
+  Python                     : 2.7.8-PyPy
+
+OS                           : Linux-3.16.0-30-generic-x86_64-with-Ubuntu-14.10-utopic
+Machine                      : x86_64
 ```
 
 To update an existing **Crossbar**.io installation:
