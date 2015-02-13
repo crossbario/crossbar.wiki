@@ -13,6 +13,8 @@ The frontend and backend components will talk with each other using all four mai
 
 We will run the whole application with **Crossbar**.io serving as a WAMP router, static Web server for the frontend files and JavaScript/NodeJS application component host for the backend code.
 
+> Note: Node.js application components *can* be run by Crossbar.io, but they can equally run completely separately!
+
 # Prerequisites
 
 Install [NodeJS](http://nodejs.org/) and the [Node package manager](https://www.npmjs.org/).

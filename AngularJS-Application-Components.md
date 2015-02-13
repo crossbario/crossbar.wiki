@@ -1,5 +1,7 @@
 > The shell commands shown here assume use of a Unix-like shell. On Windows, we recommend to install [Git for Windows](http://msysgit.github.io/), which includes a bash shell.
 
+> AngularJS users should also check out [angular-wamp](https://github.com/voryx/angular-wamp), which provides some integration for AutobahnJS into AngularJS.
+
 # Minimal Example
 
 The following is a minimalistic example showing how to send and receive events in real-time in AngularJS (JavaScript) running in a browser.

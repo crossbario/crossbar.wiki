@@ -38,6 +38,7 @@ Welcome to the [**Crossbar**.io](http://crossbar.io) documentation. Jump into th
   * [Installation on FreeBSD](Installation on FreeBSD)
   * [Installation on Mac OS X](Installation on Mac OS X)
   * [Installation on Windows](Installation on Windows)
+  * [Installation on Docker](Installation on Docker)
   * [Installation from Source](Installation from Source)
   * [Installation on the RaspberryPi](Installation on the RaspberryPi)
 * [Setup in the Cloud](Setup in the Cloud)
@@ -96,26 +97,31 @@ Welcome to the [**Crossbar**.io](http://crossbar.io) documentation. Jump into th
 * [WebSocket Compliance Testing](WebSocket Compliance Testing)
 * [Stream Testee](Stream Testee)
 
-## [Programming](Programming)
 
-The following are language specific guides for application developers working with Crossbar.io.
+## [Programming Guides](Programming Guides)
 
-* WAMP Programming
-  - [WAMP Programming in Python](http://autobahn.ws/python/wamp/programming.html)
-  - [WAMP Programming in JavaScript](http://autobahn.ws/js/programming.html)
+The following are guides for using Crossbar.io in specific scenarios, or for using specific features of WAMP & Crossbar.io in your applications.
 
-* Writing Application Components
-  - [HTML5 Application Components](HTML5 Application Components)
-  - [Node.js Application Components](Node.js Application Components)
-  - [Python Application Components](Python Application Components)
-
-* Advanced Topics
+* Frameworks & Specific Scenarios
+  - [Adding Real-Time to Django Applications](Adding Real-Time to Djando Applications.md)
+  - [[AngularJS Application Components]]
   - [Database Programming with PostgreSQL](Database Programming with PostgreSQL)
+
+* WAMP features
   - [Session Metaevents](Session Metaevents)
   - [Using Schemas](Using Schemas)
-  - [[AngularJS Application Components]]
 
-* [Starting and Stopping Crossbar.io](Starting and Stopping Crossbar.io)
+* Crossbar.io features
+  - [Starting and Stopping Crossbar.io](Starting and Stopping Crossbar.io)
+
+
+## Client Libraries
+
+Programming WAMP application components is tied to the particular client library you're using. Below we give links to documentations we know about. 
+
+* [Autobahn|Python](http://autobahn.ws/python/wamp/programming.html)
+* [Autobahn|JS](http://autobahn.ws/js/programming.html)
+* [Autobahn|CPP]()
 
 ## Contributing
 
