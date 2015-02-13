@@ -103,7 +103,7 @@ Welcome to the [**Crossbar**.io](http://crossbar.io) documentation. Jump into th
 The following are guides for using Crossbar.io in specific scenarios, or for using specific features of WAMP & Crossbar.io in your applications.
 
 * Frameworks & Specific Scenarios
-  - [foobar Adding Real-Time to Django Applications](Adding Real Time to Django Applications.md)
+  - [Adding Real-Time to Django Applications](Adding Real Time to Django Applications.md)
   - [[AngularJS Application Components]]
   - [Database Programming with PostgreSQL](Database Programming with PostgreSQL)
 
