@@ -1,8 +1,8 @@
-WAMP has a <a href="http://tavendo.com/blog/post/is-crossbar-the-future-of-python-web-apps/">lot of potential</a>, but it's asynchronous and most current Python Web stacks are synchronous.
+WAMP has a [lot of potential](http://tavendo.com/blog/post/is-crossbar-the-future-of-python-web-apps/), but it's asynchronous and most current Python Web stacks are synchronous.
 
-Still, you may want to benefit from WAMP realtime notifications. 
+Still, you may want to benefit from WAMP realtime notifications right now in your synchronous applications. 
 
-Crossbar.io enables you to trigger these from your synchronous Python Web stack since it comes with a HTTP Pusher service: just configure a few lines of JSON in the crossbar config file, and Crossbar.io provides a HTTP REST endpoint so that you can publish to a WAMP topic with a simple POST request.
+Crossbar.io enables you to trigger realtime notifications from your synchronous Python Web stack since it comes with a HTTP Pusher service: just configure a few lines of JSON in the Crossbar.io config file, and Crossbar.io provides a HTTP REST endpoint so that you can publish to a WAMP topic with a simple POST request.
 
 ```javascript
 "transports": [
@@ -58,24 +58,50 @@ A web page displays all readings for all machines in real time. When we change a
 
 ![](https://raw.githubusercontent.com/wiki/crossbario/crossbar/images/django/dashboard.gif)
 
-So, we will need Django (pip install django), requests (pip install requests), and <a href="pythonhosted.org/psutil/">psutil</a>.
+So, we will need Django 
 
-psutil is the Python lib which will enable us to retrieve all the values for the RAM, the disk and the CPU. It uses C extensions, so you'll need a compiler and Python headers. Under Ubuntu, you'll need to do:
+```sh
+pip install django
+``` 
 
-    sudo apt-get install gcc python-dev
+requests 
+
+```sh
+pip install requests
+``` 
+
+and [psutil](pythonhosted.org/psutil/)
+
+"psutil" is the Python lib which will enable us to retrieve all the values for the RAM, the disk and the CPU. It uses C extensions, so you'll need a compiler and Python headers. Under Ubuntu, you'll need to do:
+
+
+```sh
+sudo apt-get install gcc python-dev
+```
 
 For CentOS, that would be:
 
-    yum groupinstall "Development tools"
-    yum install python-devel
+```sh
+yum groupinstall "Development tools"
+yum install python-devel
+```
 
 In Mac, Python headers should be included, but you'll need GCC. If you have xcode, you already have a compiler, otherwise, there is a <a href="https://github.com/kennethreitz/osx-gcc-installer#readme">light installer</a> for it.
 
 Windows installer is a wheel, so you don't need to do anything in particular.
 
-Then you can pip install psutil.
+Then you can 
 
-At last, we will need to <a href="http://crossbar.io/docs/Local-Installation/">install crossbar</a>. pip install crossbar, but note that Windows users will need to install <a href="http://sourceforge.net/projects/pywin32/files/pywin32/Build%20219/">PyWin32</a> first. Also, as usual, make sure you got your Python installation dirs added in your system PATH otherwise none of the commands will be found.
+```sh
+pip install psutil
+```
+
+At last, we will need to [install Crossbar.io](http://crossbar.io/docs/Local-Installation/). The basic install can be done by doing 
+
+```sh
+pip install crossbar
+```
+but note that Windows users will need to install [PyWin32](http://sourceforge.net/projects/pywin32/files/pywin32/Build%20219/) first. Also, as usual, make sure you got your Python installation directories added in your system PATH otherwise none of the commands will be found.
 
 The HTML
 ========
@@ -617,19 +643,22 @@ Then you need to create your database and collect static files :
 Crossbar.io
 ===========
 
-Finally, we just need to configure crossbar. On the command line do
+Finally, we just need to configure Crossbar.io. On the command line go to your project's base directory and do
 
 ```
 crossbar init
 ```
 
-This creates the .crossbar dir containing the config.json file that we edit to look like:
+This creates the `.crossbar` directory which contains a `config.json` file. We need to edit this to look like:
 
 ```javascript
 {
    "workers": [
       {
          "type": "router",
+         "options": {
+            "pythonpath": [".."]
+         },
          "realms": [
             {
                "name": "realm1",
@@ -682,7 +711,7 @@ This creates the .crossbar dir containing the config.json file that we edit to l
 }
 ```
 
-The first part is more or less the crossbar equivalent of chmod 777:
+The first part is more or less Crossbar.io's equivalent of chmod 777:
 
 ```javascript
  "type": "router",
@@ -731,7 +760,7 @@ The root URL will serve our Django app:
 }
 ```
 
-Yes, crossbar can server your Django app. It's not mandatory, but it will exempt you from needing Gunicorn and Nginx. The Web server in Twisted can take a real life traffic load without problems.
+Yes, Crossbar.io can server your Django app. It's not mandatory, but it will exempt you from needing Gunicorn and Nginx. The Web server in Twisted can take a real life traffic load without problems.
 
 For our example, we use Crossbar.io for everything, making the setup easier. To do that, we just need to tell it which variable (application) from which WSGI file (django_project/wsgi.py) to load.
 
@@ -776,20 +805,15 @@ At last, we serve Django static files:
 }
 ```
 
-Now that everything is in place, we can start crossbar:
+Now that everything is in place, we can start Crossbar.io:
 
 ```sh
-export PYTHONPATH=/path/to/your/project
 crossbar start
 ```
 
-(Replace `export` by `set` under Windows)
-
-Adding the project directory to the PYTHONPATH is necessary so Crossbar.io can find your WSGI module.
-
 Let's visit http:127.0.0.1:8080/ to see your Django template dashboard.The HTML comes to life!
 
-For each machine running a client (`python client.py`), new stats appear on the dashboard, and are be updated in real time.
+For each machine running a client (`python client.py`), new stats appear on the dashboard, and are be updated in real time. (Remember to change the server IP to the one your Django/Crossbar.io instance are on!)
 
 Now if you open a new tab to http:127.0.0.1:8080/admin/ and change a client's configuration, our client adapts, and our dashboard updates automatically.
 
@@ -827,7 +851,7 @@ This solution is not limited to Django, and works well for all synchronous techn
 
 At moment you can already see that we can mix HTTP, WAMP, Python, clients, servers and build our own architecture to fit our needs. Crossbar.io can also serve the WSGI app, and actually could manage any WAMP client life cycle on the same machine, or if needed, any command line process (such as NodeJS). 
 
-We could have written the client in Python 3 since it's on other machines. In fact, if we run Django by itself (not using crossbar), then Django can be coded using Pyton 3 too. Crossbar.io is the only bit still needing Python 2.7 (because Twisted doesn't run on Python 3 yet). Still, this is just a component which we configure and then forget about.
+We could have written the client in Python 3 since it's on other machines. In fact, if we run Django by itself (not using Crossbar.io), then Django can be coded using Pyton 3 too. Crossbar.io is the only bit still needing Python 2.7 (because Twisted doesn't run on Python 3 yet). Still, this is just a component which we configure and then forget about.
 
 I tried this small system with several docker images running Python clients inside them and it's great to see the machines being added in real time. The immediate feedback you get by seeing any changes applied to the Django admin reflected on the page is also a nice touch.
 
