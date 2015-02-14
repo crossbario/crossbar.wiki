@@ -45,6 +45,8 @@ In order to illustrate this, I'm going to show you how to build a little monitor
 * to know how to install Python 2.7 libs with C extensions on your machine.
 * to know Django. (Even if the concepts of the tutorial apply to Flask, Pyramid and others.)
 
+You can get the source code from the [Crossbar.io examples repo](https://github.com/crossbario/crossbarexamples/tree/master/django/realtimemonitor).
+
 First steps
 ============
 
@@ -319,7 +321,7 @@ def get_stats(filters={}):
     if (filters.get('show_memory', True)):
         memory = psutil.phymem_usage()
         results['memory'] = '{used}/{total} ({percent}%)'.format(
-            used=to_gib(memory.active),
+            used=to_gib(memory.used),
             total=to_gib(memory.total),
             percent=memory.percent
         )
@@ -327,12 +329,14 @@ def get_stats(filters={}):
     if (filters.get('show_disk', True)):
         disks = {}
         for device in psutil.disk_partitions():
-            usage = psutil.disk_usage(device.mountpoint)
-            disks[device.mountpoint] = '{used}/{total} ({percent}%)'.format(
-                used=to_gib(usage.used),
-                total=to_gib(usage.total),
-                percent=usage.percent
-            )
+            # skip mountpoint not actually mounted (like CD drives with no disk on Windows)
+            if device.fstype != "":
+                usage = psutil.disk_usage(device.mountpoint)
+                disks[device.mountpoint] = '{used}/{total} ({percent}%)'.format(
+                    used=to_gib(usage.used),
+                    total=to_gib(usage.total),
+                    percent=usage.percent
+                )
         results['disks'] = disks
 
     return results
@@ -340,12 +344,11 @@ def get_stats(filters={}):
 # We create the WAMP client.
 app = Application('monitoring')
 
-# This is my machine's public IP since
-# this client must be able to reach my server
-# from the outside. You should change this value
-# to the IP of the machine you put Crossbar.io
-# and Django.
-SERVER = '192.168.0.104'
+# This is my set to localhost to enable running a first
+# test client instance on the machine that Crossbar.io & Django
+# are running on. You should change this value
+# to the pulbic IP of the machine for external clients.
+SERVER = '127.0.0.1'
 
 # First, we use a trick to know the public IP for this
 # machine.
@@ -365,26 +368,38 @@ def called_on_joinded():
         This function is executed when the client joins the router, which
         means it's connected and authenticated, ready to send WAMP messages.
     """
+    print("Connected")
+
     # Then we make a POST request to the server to notify it we are active
     # and to retrieve the configuration values for our client.
-    app._params.update(requests.post('http://' + SERVER + ':8080/clients/',
-                                    data={'ip': app._params['ip']}).json())
+    response = requests.post('http://' + SERVER + ':8080/clients/', data={'ip': app._params['ip']})
+    if response.status_code == 200:
+        app._params.update(response.json())
+    else:
+        print("Could not retrieve configuration for client: {} ({})".format(response.reason, response.status_code))
 
 
     # The we loop for ever.
+    print("Entering stats loop ..")
     while True:
-        # Every time we loop, we get the stats for our machine
-        stats = {'ip': app._params['ip'], 'name': app._params['name']}
-        stats.update(get_stats(app._params))
+        print("Tick")
+        try:
+            # Every time we loop, we get the stats for our machine
+            stats = {'ip': app._params['ip'], 'name': app._params['name']}
+            stats.update(get_stats(app._params))
 
-        # If we are requested to send the stats, we publish them using WAMP.
-        if not app._params['disabled']:
-            app.session.publish('clientstats', stats)
+            # If we are requested to send the stats, we publish them using WAMP.
+            if not app._params['disabled']:
+                app.session.publish('clientstats', stats)
+                print("Stats published: {}".format(stats))
 
-        # Then we wait. Thanks to @inlineCallbacks, using yield means we
-        # won't block here, so our client can still listen to WAMP events
-        # and react to them.
-        yield sleep(app._params['frequency'])
+            # Then we wait. Thanks to @inlineCallbacks, using yield means we
+            # won't block here, so our client can still listen to WAMP events
+            # and react to them.
+            yield sleep(app._params['frequency'])
+        except Exception as e:
+            print("Error in stats loop: {}".format(e))
+            break
 
 
 # We subscribe to the "clientconfig" WAMP event.
@@ -396,27 +411,8 @@ def update_configuration(args):
 
 # We start our client.
 if __name__ == '__main__':
-    app.run(url="ws://%s:8080/ws" % SERVER)
-```
+    app.run(url="ws://%s:8080/ws" % SERVER, debug=False, debug_wamp=False)
 
-The most complicated part is `get_stats()`, and this is not related to WAMP. It's the code using `psutil` to retrieve resource usage on this machine. Of course, I'm not advocating to use a big monolithic function taking a dict as a param in production code. Doing so just allows me to group instructions going together to ease your comprehension for this demo.
-
-The WAMP bits:
-
-```python
-app = Application('monitoring')
-
-@app.signal('onjoined')
-@inlineCallbacks
-def called_on_joinded():
-    ...
-
-    while True:
-
-        ...
-        app.session.publish('clientstats', infos)
-        ...
-        yield sleep(app._params['frequency'])
 ```
 
 `app = Application('monitoring')` creates a WAMP client, and `@app.signal('onjoined')` tells us how to start the function when our client is connected and ready to send events. `@inlineCallbacks` is a specific feature of Twisted allowing us to write asynchronous code without using explicit callbacks everywhere: instead of them, we use `yield`.
@@ -602,8 +598,15 @@ from django.forms.models import model_to_dict
 @csrf_exempt
 def clients(request):
     """ Retrieve a client config from DB and send it back to the client """
-    client, created = Client.objects.get_or_create(ip=request.POST['ip'])
-    return HttpResponse(json.dumps(model_to_dict(client)), content_type='application/json')
+    ip = request.POST.get('ip', None)
+    try:
+        client, created = Client.objects.get_or_create(ip=ip)
+        data = model_to_dict(client)
+    except Exception as e:
+        print("Could not retrieve client config for IP '{}': {}".format(ip, e))
+    else:
+        print("Client config for retrieved for IP '{}'".format(ip, data))
+        return HttpResponse(json.dumps(data), content_type='application/json')
 ```
 
 We disable the CSRF protection for the demo, but once again, in production, you should do that in a clean way, with `@login_required `, protected views and CSRF token exchanges.
@@ -692,7 +695,8 @@ This creates the `.crossbar` directory which contains a `config.json` file. We n
                      "object": "application"
                   },
                   "ws": {
-                     "type": "websocket"
+                     "type": "websocket",
+                     "debug": false
                   },
                   "notify": {
                      "type": "pusher",
@@ -821,26 +825,26 @@ Now if you open a new tab to http:127.0.0.1:8080/admin/ and change a client's co
 
 In the end our project looks like this:
 
-```
+```sh
 .
-├── client.py
-├── .crossbar
-│   ├── config.json
-├── db.sqlite3
-├── django_app
-│   ├── admin.py
-│   ├── __init__.py
-│   ├── models.py
-│   ├── templates
-│   │   └── dashboard.html
-│   └── views.py
-├── django_project
-│   ├── __init__.py
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-├── static
-└── manage.py
+client.py
+.crossbar
+    config.json
+db.sqlite3
+django_app
+    admin.py
+    __init__.py
+    models.py
+    templates
+        dashboard.html
+    views.py
+django_project
+    __init__.py
+    settings.py
+    urls.py
+    wsgi.py
+static
+manage.py
 ```
 
 You can get the source code from the [Crossbar.io examples repo](https://github.com/crossbario/crossbarexamples/tree/master/django/realtimemonitor).
