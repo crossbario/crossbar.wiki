@@ -108,7 +108,7 @@ The HTML
 
 The monitoring front end is just a single page. Since this article is framework agnostic, it's written using pure JS, not jQuery or AngularJS, which makes it verbose.
 
-```xhtml
+```html
 
 <!DOCTYPE html>
 <html>
@@ -766,7 +766,7 @@ For our example, we use Crossbar.io for everything, making the setup easier. To 
 
 On '/ws', we listen for Websocket traffic:
 
-```javascipt
+```javascript
 "ws": {
  "type": "websocket"
 }
