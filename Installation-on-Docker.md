@@ -15,13 +15,12 @@ the demo.
 Create an empty directory (for example, `~/crossbar-hello`) into which
 to place the following text as  `~/crossbar-hello/Dockerfile`:
 
-```
+```sh
 # to build this container:
 # docker build -t crossbar .
 FROM debian:jessie
 
-RUN apt-get update && apt-get -y install build-essential libssl-dev libffi-dev libreadline-dev libbz2-dev libsqli\
-te3-dev libncurses5-dev python-pip python-dev
+RUN apt-get update && apt-get -y install build-essential libssl-dev libffi-dev libreadline-dev libbz2-dev libsqlite3-dev libncurses5-dev python-pip python-dev
 RUN pip install crossbar[all]
 
 # This creates the default "hello world" application.

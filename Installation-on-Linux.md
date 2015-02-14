@@ -102,7 +102,7 @@ pip install crossbar
 To install **Crossbar**.io with all additional (optional) dependencies:
 
 ```console
-pip install crossbar[tls,msgpack,manhole,system]
+pip install crossbar[all]
 ```
 
 To check the installation:
