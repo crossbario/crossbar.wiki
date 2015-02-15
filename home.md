@@ -157,22 +157,8 @@ All you need to know about the legal aspects of using Crossbar.io
 
 ## Support
 
-First take a look at the 
+First take a look at the [FAQ](FAQ) since there's a chance your particular question has come up before.
 
-[FAQ](FAQ)
+For new questions, your first stop should be the [mailing list](https://groups.google.com/forum/#!forum/crossbario) or the IRC channel (freenode/autobahn).
 
-since there's a chance your particular question has come up before.
-
-For new questions, your first stop should be the 
-
-[mailing list](https://groups.google.com/forum/#!forum/crossbario)
-
-or the 
-
-IRC channel (freenode/autobahn) 
-
-You can also reach us on Twitter 
-
-[@crossbario](https://twitter.com/crossbario) 
-
-(though 140 characters is not the best for asking programming questions).
+You can also reach us on Twitter [@crossbario](https://twitter.com/crossbario) (though 140 characters is not the best for asking programming questions).
