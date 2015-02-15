@@ -1,56 +1,57 @@
-**Crossbar**.io is a open source **unified application router** which enables application developers to create powerful systems from loosely coupled application components.
+**Crossbar**.io is an open source **unified application router** which enables application components/microservices to communicate in (soft) real-time. It implements the WAMP protocol, which offers two messaging patterns:
 
-Application components can talk freely to each other, whether running locally or when distributed over different machines using the application messaging services provided by **Crossbar**.io. They communicate using [**WAMP (Web Application Messaging Protocol)**](http://wamp.ws), an open protocol which provides easy to use *remote procedure calls* and *real-time event notifications*.
+* Publish & Subscribe (PubSub) - components subscribe to topics and publish to these, with Crossbar.io handling the subscriptions and dispatching.
+* Routed Remote Procedure Calls (RPCs) - components register procedures and any other component can call this via Crossbar.io, with Crossbario handling the registrations, call and result routing.
 
-WAMP libraries exist for multiple languages (currently: [JavaScript](http://autobahn.ws/js) [(2)](https://github.com/KSDaemon/wampy.js), [Python](http://autobahn.ws/python), [C++](https://github.com/tavendo/AutobahnCpp), [PHP](https://github.com/voryx/Thruway), [Objective-C](https://github.com/mogui/MDWamp), [Erlang](https://github.com/bwegh/erwa)), so that application components can be implemented in a language which best fits the purpose.
+WAMP client libraries exist for multiple languages (currently 8). Your application components can be written in any of these, and you can mix components written in multiple languages since all interaction is via WAMP. 
+
+With **Crossbar**.io, you can create applications which are cross-platform, and distribute the functionality in your applications as you want.
 
 This enables application architectures such as
 
 ![Crossbar.io Node](https://raw.githubusercontent.com/wiki/crossbario/crossbar/images/gen/crossbar_integration.png)
 
-More [Application Scenarios](Application Scenarios).
+Read More:
+
+* [Application Scenarios](Application Scenarios).
+* [Reasoning behind the design of WAMP](http://wamp.ws/why/)
 
 # Features
 
-**Crossbar**.io is high-performant, scalable, robust and secure, and distributed as Open Source under the AGPL v3 license.
+**Crossbar**.io is not just a WAMP router - it also provides and manages infrastructure for your application.
 
-It is written on top of [AutobahnPython](https://github.com/tavendo/AutobahnPython) and [Twisted](http://twistedmatrix.com) and runs on **Linux**, **\*BSD**, **OSX** and **Windows** under [CPython 2.7](https://www.python.org/) and [PyPy 2](http://pypy.org/).
+Features include:
 
-> **Crossbar**.io runs on Twisted (not asyncio - but see below) and is prepared to work with Python 3.3+ as soon as [Twisted support for Python 3](http://twistedmatrix.com/trac/wiki/Plan/Python3) includes all features used.
-
-## Unified Application Messaging
-
-At its core, Crossbar.io provides a flexible and scalable communication infrastructure for application components to talk to each other. This communication infrastructure is based on Unified Routing and WAMP.
-
-Application components involved are fully decoupled by Crossbar.io which dynamically routes calls and events between them.
-
-## Cross-language Integration
-
-Crossbar.io supports application components written in different programming languages: JavaScript (both Browser and NodeJS), Python, PHP, C++, Java (Android) and ObjectiveC (iOS), with more upcoming.
-
-Application components run under their native run-time and can be automatically started and monitored by Crossbar.io.
-
-## Cross-Layer Integration
-
-Crossbar.io features cross-layer integration: application components can be flexibly deployed across layers, and transparently talk to each other no matter in what layer the components reside.
-
-E.g. you can call a remote procedure residing in a backend component from a frontend component running in the browser, but you can also call into code running inside the browser from a backend component!
-
-## Full-stack Services
-
-Crossbar.io also includes a whole set of full-stack services, such as authentication and authorization, serving static Web files, HTTP long-poll fallback, HTTP push bridge, CGI scripts and hosting WSGI applications.
+* **Integrated Static Web Server** - serve your HTML5 frontends directly from Crossbar.io
+* **Component Hosting** - start application components in any language together with Crossbar.io + manage their lifecycle
+* **Authentication** and **Authorization** configurable in Crossbar.io
+* hosting **WSGI** applications
+* **HTTP Push Bridge** for integration with legacy applications
 
 This will often make Crossbar.io all the infrastructure you need besides your database.
 
-## Scale-up & Scale-out Architecture
+**Crossbar**.io is is high-performant, scalable, robust and secure, and distributed as Open Source under the AGPL v3 license.
 
-Crossbar.io has a multi-process architecture where a single node controller process spawns and monitors multiple worker processes. Worker process types include router, application component host and arbitrary guest processes.
+It is Python software and runs on *nix, Windows and Mac OSX.
 
-The multi-process architecture enables scaling up on multi-core systems and supports secure and robust operation.
+Read More:
 
-# Where to go
+* [Feature List](Features)
+* [Local Installation](Local Installation)
+* [Setup in the Cloud](Setup in the Cloud)
 
-* [Quick start to installing Crossbar.io and running a template sample app](Quick Start)
-* [Learn more about application scenarios](Application Scenarios)
-* [Overview of language-specific guides to getting started](Choose your Weapon)
+
+# Getting Started
+
+We have instructions for installing Crossbar.io both locally and in the cloud:
+
+* [Local Installation](Local Installation)
+* [Setup in the Cloud](Setup in the Cloud)
+
+Then pick your language or device of choice and get started with a ready-to-run application template which Crossbar.io can create.
+
+* [Choose your Weapon](Choose your Weapon)
+
+You could also try out some demos.
+
 * [Try out some demos](https://demo.crossbar.io/)
