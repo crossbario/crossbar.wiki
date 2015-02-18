@@ -1,3 +1,7 @@
+Take a look at [the project homepage](http://crossbar.io/) if you haven't.
+
+# Underlying concepts
+
 **Crossbar**.io is an open source **unified application router** which enables application components/microservices to communicate in (soft) real-time. It implements the [WAMP](http://wamp.ws/) protocol, which relies on [Websockets](http://wamp.ws/faq/#what_is_websocket) to offer two messaging patterns:
 
 * Publish & Subscribe ([PubSub](http://wamp.ws/faq/#pubsub)) - components subscribe to topics and publish to these, with Crossbar.io handling the subscriptions and dispatching.
