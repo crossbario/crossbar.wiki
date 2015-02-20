@@ -2,21 +2,24 @@ Take a look at [the project homepage](http://crossbar.io/) if you haven't.
 
 # Underlying concepts
 
-**Crossbar**.io is an open source **unified application router** which enables application components/microservices to communicate in (soft) real-time. It implements the [WAMP](http://wamp.ws/) protocol, which relies on [Websockets](http://wamp.ws/faq/#what_is_websocket) to offer two messaging patterns:
+**Crossbar**.io is an open source **unified application router** implementing the **WAMP protocol**, an open standard WebSocket subprotocol which enables **loosely coupled** application components/microservices to communicate in (soft) **real-time**. 
 
-* Publish & Subscribe ([PubSub](http://wamp.ws/faq/#pubsub)) - components subscribe to topics and publish to these, with Crossbar.io handling the subscriptions and dispatching.
-* Routed Remote Procedure Calls ([RPCs](http://wamp.ws/faq/#rpc)) - components register procedures and any other component can call this via Crossbar.io, with Crossbario handling the registrations, call and result routing.
+**Crossbar**.io directes and transmitts **messages** between these components, which are written with WAMP client libraries, existing for **multiple languages** (currently 8). Every application component can be written in any of these, and you can mix components written in multiple languages since all interaction is via WAMP. 
 
-WAMP client libraries exist for multiple languages (currently 8). Your application components can be written in any of these, and you can mix components written in multiple languages since all interaction is via WAMP. 
-
-With **Crossbar**.io, you can create applications which are cross-platform, and distribute the functionality in your applications as you want.
-
-This enables application architectures such as
+With **Crossbar**.io as a router, you can create applications which are **cross-platform**, and distribute the functionality in your applications as you want. This enables application architectures such as
 
 ![Crossbar.io Node](https://raw.githubusercontent.com/wiki/crossbario/crossbar/images/gen/crossbar_integration.png)
 
+The WAMP protocol offers **two messaging patterns** to allow components communicate:
+
+* **Routed Remote Procedure Calls** (RPCs) - components register procedures and any other component can call this via Crossbar.io, with Crossbario handling the registrations, call and result routing.
+* **Publish & Subscribe** (PubSub) - components subscribe to topics and publish to these, with Crossbar.io handling the subscriptions and dispatching.
+
 Read More:
 
+* [WebSocket](http://wamp.ws/faq/#what_is_websocket)
+* [RPC](http://wamp.ws/faq/#rpc)
+* [PubSub](http://wamp.ws/faq/#pubsub)
 * [Application Scenarios](Application Scenarios).
 * [Reasoning behind the design of WAMP](http://wamp.ws/why/)
 
